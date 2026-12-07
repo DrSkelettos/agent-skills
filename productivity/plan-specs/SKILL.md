@@ -79,7 +79,7 @@ Before saving, check that:
 - Every user requirement maps to at least one planned step or acceptance criterion.
 - Acceptance criteria are testable and not merely restatements of the implementation.
 - Task order and dependencies make sense.
-- The first implementation step creates a new Git branch named `<type>/<NN>-<plan-slug>` from `dev` before any code changes and commits the plan document as the first commit.
+- The first implementation step creates a new Git branch named `<type>/<NN>-<plan-slug>` from `main` before any code changes and commits the plan document as the first commit.
 - Every step commits its own changes once its verification passes.
 - No step wipes the database or drops tables; no step uses `php artisan migrate:fresh` (use `php artisan migrate`, or `php artisan migrate:refresh` when a reset is genuinely needed).
 - The last implementation step updates `## Plan status` to `Implemented` once its verification passes, then moves the numbered plan document to `docs/plans/finished/` with `git mv` and commits the move (status update and move may share one commit).
@@ -126,11 +126,11 @@ Summarize relevant existing behavior and architecture. Link to concrete reposito
 Explain the recommended design, key decisions, data/control flow, and why it fits the existing project.
 
 ## Implementation steps
-The first step must always be creating a new Git branch before any implementation work, branched from `dev`. Never plan to implement directly on `dev`. Include this as a concrete step in the ordered list. Right after creating the branch commit this plan document as the first commit on the branch (include both in the branch step), so the plan travels with its implementation.
+The first step must always be creating a new Git branch before any implementation work, branched from `main`. Never plan to implement directly on `main`. Include this as a concrete step in the ordered list. Right after creating the branch commit this plan document as the first commit on the branch (include both in the branch step), so the plan travels with its implementation.
 
 Never plan a database wipe or table deletion. `php artisan migrate:fresh` is forbidden in any step — it drops all tables. Use `php artisan migrate` for forward migrations, or `php artisan migrate:refresh` when a reset is genuinely needed.
 
-The branch name must begin with the type of plan, followed by the numbered plan slug: `<type>/<NN>-<plan-slug>`. Use one of the types `feature`, `fix`, `refactor`, `update`, `chore`, `docs`, `test` — whichever describes the dominant kind of change (e.g. `git checkout -b feature/09-add-inventory dev`, `git checkout -b refactor/10-inventory-system dev`). If the plan mixes types, pick the dominant one and note the mix under Risks and assumptions.
+The branch name must begin with the type of plan, followed by the numbered plan slug: `<type>/<NN>-<plan-slug>`. Use one of the types `feature`, `fix`, `refactor`, `update`, `chore`, `docs`, `test` — whichever describes the dominant kind of change (e.g. `git checkout -b feature/09-add-inventory main`, `git checkout -b refactor/10-inventory-system main`). If the plan mixes types, pick the dominant one and note the mix under Risks and assumptions.
 
 The last step must always update `## Plan status` to `Implemented` and then archive the plan after all implementation and verification pass: edit the status first, then `git mv docs/plans/<NN>-<plan-slug>.md docs/plans/finished/<NN>-<plan-slug>.md` and commit the move (e.g. `git commit -m "docs: archive <NN>-<plan-slug> plan to finished"`; status update and move may share one commit). Include this as a concrete step in the ordered list. Do not leave the plan in `docs/plans/` once its work is done, and never leave a fully implemented plan as `Ready for implementation`.
 
@@ -180,7 +180,7 @@ A plan is `Ready for implementation` only when no blocking questions remain and 
 After saving, tell the user:
 - The exact path of the plan (including the `NN-` prefix, e.g. `docs/plans/09-city-building-mode.md`).
 - The goal and the main implementation stages in a short summary.
-- The branch name (`<type>/<NN>-<plan-slug>`), created in step 1 from `dev` with the plan committed as the first commit, and that every step commits separately.
+- The branch name (`<type>/<NN>-<plan-slug>`), created in step 1 from `main` with the plan committed as the first commit, and that every step commits separately.
 - That the last step sets `## Plan status` to `Implemented` and then archives the numbered plan to `docs/plans/finished/` and commits the move.
 - Any assumptions or non-blocking open questions.
 - Whether the plan is ready for implementation or provisional.

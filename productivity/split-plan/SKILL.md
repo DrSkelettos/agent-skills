@@ -86,7 +86,7 @@ Create `docs/plans/<NN>-<plan-slug>/` (folder name equals the parent plan filena
 
 - Use the sub-plan template below.
 - Every sub-plan must be implementable without reading the other sub-plans: carry over all context, decisions, constraints, and acceptance criteria relevant to its slice. The parent link gives the full picture; it must not be required reading to start work.
-- **The Git branch is not a sub-plan.** The parent's step 1 (create the branch) becomes step 1 of sub-plan 01 only: create `<type>/<NN>-<plan-slug>` from `dev` and commit the parent plan and all sub-plan files as well as the implementation script as the first commit. All later sub-plans implement on that same branch and say so explicitly; they must not create a branch of their own.
+- **The Git branch is not a sub-plan.** The parent's step 1 (create the branch) becomes step 1 of sub-plan 01 only: create `<type>/<NN>-<plan-slug>` from `main` and commit the parent plan and all sub-plan files as well as the implementation script as the first commit. All later sub-plans implement on that same branch and say so explicitly; they must not create a branch of their own.
 - **Never wipe the database or drop tables.** `php artisan migrate:fresh` is forbidden in any sub-plan — it drops all tables. Use `php artisan migrate`, or `php artisan migrate:refresh` when a reset is genuinely needed.
 - Branch name: `<type>/<NN>-<plan-slug>` (e.g. `feature/09-add-inventory`), matching the parent plan's step 1. If the parent predates the numbered convention (branch step without `NN-` prefix or without a type prefix), adopt the numbered `<type>/<NN>-<plan-slug>` form (keeping the parent's existing `NN-` if present) and note the change in sub-plan 01.
 - **Status update and archival: the last implementation sub-step(s) of the last sub-plan only.** After all verification passes, set `## Plan status` to `Implemented` in the parent plan and in every sub-plan file not already marked so (at minimum the last sub-plan and the parent; earlier slices already marked `Implemented` by their own implementers stay untouched), then move both the parent plan and the sub-plan folder to `docs/plans/finished/` with `git mv` and commit the move (e.g. `git commit -m "docs: archive <NN>-<plan-slug> plan to finished"`). Status edits and the move may share one commit. No earlier sub-plan archives anything or touches the parent plan's status.
@@ -115,7 +115,7 @@ Change only that default. Leave `$Model` and the rest of the script untouched. I
 Tell the user:
 
 - The sub-plan paths in implementation order and what each delivers (e.g. `docs/plans/09-city-building-mode/01-foundation.md`, …).
-- The branch name, and that it is created in sub-plan 01 from `dev`.
+- The branch name, and that it is created in sub-plan 01 from `main`.
 - The dependency edges between sub-plans — what can start immediately.
 - That the last sub-plan ends with setting `## Plan status` to `Implemented` (own file plus parent), archiving the numbered parent plan and the numbered sub-plan folder to `docs/plans/finished/` and committing the move.
 - That `scripts/implement-plans.ps1` now defaults `$PlansDirectory` to `docs/plans/<NN>-<plan-slug>/` (or that it was skipped).
@@ -145,7 +145,7 @@ Omit sections that genuinely do not apply.
 
 ## Branch
 
-- **Sub-plan 01:** step 1 creates `<type>/<NN>-<plan-slug>` from `dev` (e.g. `git checkout -b <type>/<NN>-<plan-slug> dev`) and commits the parent plan, the updated implement script, and all sub-plan files as the first commit.
+- **Sub-plan 01:** step 1 creates `<type>/<NN>-<plan-slug>` from `main` (e.g. `git checkout -b <type>/<NN>-<plan-slug> main`) and commits the parent plan, the updated implement script, and all sub-plan files as the first commit.
 - **Later sub-plans:** implement on `<type>/<NN>-<plan-slug>`, created in sub-plan 01. Verify you are on it before starting; do not create a new branch.
 - **Never wipe the database or drop tables.** `php artisan migrate:fresh` is forbidden. Use `php artisan migrate`, or `php artisan migrate:refresh` when a reset is genuinely needed.
 

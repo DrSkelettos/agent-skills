@@ -24,10 +24,10 @@ If the file still contains blocking open questions, stop and ask the user to res
 
 ### 1. Git setup first, exactly as the plan says
 
-- Full plan: step 1 creates `<type>/<NN>-<plan-slug>` from `dev` (e.g. `git checkout -b feature/09-add-inventory dev`) before any code changes, then commits the plan document as the first commit.
-- Sub-plan 01: step 1 creates `<type>/<NN>-<plan-slug>` from `dev` and commits the parent plan, all sub-plan files, and the implementation script as the first commit.
+- Full plan: step 1 creates `<type>/<NN>-<plan-slug>` from `main` (e.g. `git checkout -b feature/09-add-inventory main`) before any code changes, then commits the plan document as the first commit.
+- Sub-plan 01: step 1 creates `<type>/<NN>-<plan-slug>` from `main` and commits the parent plan, all sub-plan files, and the implementation script as the first commit.
 - Later sub-plans: implement on `<type>/<NN>-<plan-slug>` created in sub-plan 01. Verify with `git branch --show-current` before starting; do not create a new branch.
-- Never implement directly on `dev` or `main`. If already on the wrong branch, stop and ask before moving work.
+- Never implement directly on `main`. If already on the wrong branch, stop and ask before moving work.
 
 ### 2. Execute the steps in order
 
