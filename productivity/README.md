@@ -7,6 +7,7 @@ General workflow tools, not code-specific.
 Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
 
 - **[grill-me](./grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
+- **[conversation-to-spec](./conversation-to-spec/SKILL.md)**: Turn the current design conversation or grill-me interview into a clean, repository-aware spec under `docs/plans/specs/` ready for `check-spec` / `plan-spec`.
 - **[handoff](./handoff/SKILL.md)**: Compact the current conversation into a handoff document so another agent can continue the work.
 - **[split-plan](./split-plan/SKILL.md)**: Break a plan created with plan-spec that has grown too big for one agent into self-contained sub-plans, each implementable in a single session.
 - **[review-subplan](./review-subplan/SKILL.md)**: Review the implementation of a single split-plan sub-plan against its acceptance criteria and scope. Report-only; never fixes code.
